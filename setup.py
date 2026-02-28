@@ -26,11 +26,11 @@ extra_link_args = mecab_config[4].split()
 # By default the DLL will be bundled on windows, but you can turn it off with
 # an env var.
 bundle_dll = False
-fugashi_package_files = []
+fugashi_package_files = ["py.typed", "*.pyi"]
 should_bundle = os.environ.get("FUGASHI_NO_BUNDLE_DLL", "") in ("", "0")
 if sys.platform == "win32" and should_bundle:
     bundle_dll = True
-    fugashi_package_files = [pathlib.Path(i).name for i in dll_files]
+    fugashi_package_files += [pathlib.Path(i).name for i in dll_files]
 
 
 class build_ext(_build_ext):
